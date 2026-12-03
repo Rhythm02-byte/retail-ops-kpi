@@ -7,3 +7,8 @@ __pycache__/
 .idea/
 # Raw and derived data stay local; the source dataset is re-downloaded
 data/
+
+# Dashboard build output and the CSV copies made by web/scripts/copy-data.mjs
+web/node_modules/
+web/dist/
+web/public/data/

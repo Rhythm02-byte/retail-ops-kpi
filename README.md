@@ -61,6 +61,35 @@ Charts: `results/monthly_revenue.png` and `results/revenue_by_country.png`.
 - The SQL monthly revenue total (£20,476,260.43) matches an independent pandas calculation (£20,476,260.45). The difference is rounding, because the SQL rounds each month.
 - The order count (40,077) and the cancellation rate (15.46%) also match the pandas calculation.
 
+## Dashboard
+
+[`web/`](web/) is a static one-page dashboard of the results:
+- Revenue per month, with the incomplete last month drawn hollow and dashed.
+- Orders, units and average order value per month.
+- Revenue by country, with a switch to leave out the United Kingdom.
+- The top ten stock codes, with the non-product codes (M, DOT, POST) drawn grey.
+- The repeat-customer and cancellation rates, as sentences.
+
+The page reads only the five CSVs in `results/`. It has no backend and no database. `web/scripts/copy-data.mjs` copies them into `web/public/data/` before every `dev` and `build` run, so the site always shows the latest query results.
+
+```bash
+cd web
+npm install
+npm run dev       # local server with live reload
+npm run build     # type-check and build into web/dist
+npm run preview   # serve the built site locally
+```
+
+Dependencies:
+
+- `@observablehq/plot` draws the charts.
+- `d3-dsv` parses the CSVs.
+- `vite` and `typescript` are build tools only.
+
+All colours, font sizes and spacing are in [`web/src/tokens.css`](web/src/tokens.css).
+
+**Deploy on Vercel:** import the repository as a new project and keep the default settings. `vercel.json` at the repository root tells Vercel to install and build inside `web/` and to serve `web/dist`. After re-running the queries, commit the new `results/*.csv` files, and Vercel rebuilds the site on push.
+
 ## Limits
 
 - **No delivery or stock data.** The original plan asked for on-time delivery and inventory turnover. This dataset has neither, so those KPIs are not included.
@@ -99,4 +128,5 @@ src/retail_kpi/
   plots.py            draws the charts
 tests/test_clean.py   tests for the cleaning rules
 results/              KPI CSVs and charts
+web/                  static dashboard (Vite + Observable Plot), reads results/*.csv
 ```

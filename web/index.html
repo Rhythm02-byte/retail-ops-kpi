@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Online retail operations KPIs</title>
+    <meta name="description" content="Revenue, countries, products, repeat customers and cancellations for a UK online gift wholesaler, from the Online Retail II dataset." />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main class="page" id="app">
+      <header class="masthead">
+        <h1>Online retail operations KPIs</h1>
+        <p class="lead" id="headline"></p>
+        <p class="meta">
+          A UK-based online gift retailer, mostly selling to wholesalers. Transactions from <span id="period"></span>,
+          cleaned and summarised with SQL in PostgreSQL.
+        </p>
+      </header>
+
+      <section aria-labelledby="monthly-title">
+        <h2 id="monthly-title">Revenue per month</h2>
+        <p class="section-lead" id="monthly-lead"></p>
+        <figure class="figure">
+          <div id="revenue-chart" class="chart"></div>
+        </figure>
+
+        <h3>Orders, units and average order value</h3>
+        <div class="multiples">
+          <div class="multiple"><h4>Orders</h4><div id="small-orders" class="chart"></div></div>
+          <div class="multiple"><h4>Units sold</h4><div id="small-units" class="chart"></div></div>
+          <div class="multiple"><h4>Average order value</h4><div id="small-aov" class="chart"></div></div>
+        </div>
+
+        <details class="table-details">
+          <summary>Show the monthly values as a table</summary>
+          <div class="table-wrap">
+            <table id="monthly-table">
+              <thead>
+                <tr>
+                  <th scope="col">Month</th>
+                  <th scope="col" class="num">Revenue</th>
+                  <th scope="col" class="num">Orders</th>
+                  <th scope="col" class="num">Units</th>
+                  <th scope="col" class="num">Average order value</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+        <p class="source">Source: results/01_monthly_revenue.csv (query sql/01_monthly_revenue.sql).</p>
+      </section>
+
+      <section aria-labelledby="country-title">
+        <h2 id="country-title">Revenue by country</h2>
+        <p class="section-lead" id="country-lead"></p>
+        <label class="check">
+          <input type="checkbox" id="exclude-top" checked />
+          <span id="exclude-top-label"></span>
+        </label>
+        <figure class="figure">
+          <div id="country-chart" class="chart"></div>
+        </figure>
+        <details class="table-details">
+          <summary>Show the countries as a table</summary>
+          <div class="table-wrap">
+            <table id="country-table">
+              <thead>
+                <tr>
+                  <th scope="col">Country</th>
+                  <th scope="col" class="num">Revenue</th>
+                  <th scope="col" class="num">Orders</th>
+                  <th scope="col" class="num">Share of revenue</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+        <p class="source">Source: results/02_revenue_by_country.csv (query sql/02_revenue_by_country.sql).</p>
+      </section>
+
+      <section aria-labelledby="product-title">
+        <h2 id="product-title">Top stock codes by revenue</h2>
+        <p class="section-lead" id="product-lead"></p>
+        <figure class="figure">
+          <div id="product-chart" class="chart"></div>
+        </figure>
+        <details class="table-details">
+          <summary>Show the stock codes as a table</summary>
+          <div class="table-wrap">
+            <table id="product-table">
+              <thead>
+                <tr>
+                  <th scope="col">Code</th>
+                  <th scope="col">Description</th>
+                  <th scope="col" class="num">Revenue</th>
+                  <th scope="col" class="num">Units</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+        <p class="source">Source: results/03_top_products.csv (query sql/03_top_products.sql).</p>
+      </section>
+
+      <section aria-labelledby="customers-title">
+        <h2 id="customers-title">Repeat customers and cancellations</h2>
+        <p class="statement" id="customers-text"></p>
+        <p class="statement" id="cancellations-text"></p>
+        <p class="source">Sources: results/04_customer_repeat_rate.csv and results/05_cancellation_rate.csv.</p>
+      </section>
+
+      <section class="method" aria-labelledby="method-title">
+        <h2 id="method-title">Method and limits</h2>
+        <h3>Data</h3>
+        <p>
+          <a href="https://doi.org/10.24432/C5CG6D">Online Retail II</a>, UCI Machine Learning Repository, donated by Daqing Chen.
+          Licence: <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 (CC BY 4.0)</a>.
+          The workbook is loaded into PostgreSQL and cleaned with explicit rules: duplicate rows, cancelled invoices,
+          zero or negative quantities and prices, and rows without a description are removed. The cleaning rules and their
+          tests are described in the <a href="https://github.com/Rhythm02-byte/retail-ops-kpi#cleaning-rules">README</a>.
+        </p>
+        <h3>Limits</h3>
+        <ul>
+          <li><strong>No delivery or stock data.</strong> The dataset has neither, so on-time delivery and inventory turnover are not shown.</li>
+          <li><strong>Non-product codes.</strong> Some stock codes are fees, postage or manual adjustments. They are included in all totals and drawn grey in the product chart.</li>
+          <li><strong>Incomplete last month.</strong> The data ends part-way through its last month, so that month is not comparable with the others.</li>
+          <li><strong>Mostly wholesale customers.</strong> Repeat rates and order values reflect trade buyers more than individual shoppers.</li>
+          <li><strong>Revenue only.</strong> The data has prices and quantities, not costs, so it says nothing about profit.</li>
+        </ul>
+      </section>
+
+      <footer class="footer">
+        <p>
+          This page reads only the five CSVs in the repository's <code>results/</code> folder.
+          Code: <a href="https://github.com/Rhythm02-byte/retail-ops-kpi">github.com/Rhythm02-byte/retail-ops-kpi</a>.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
