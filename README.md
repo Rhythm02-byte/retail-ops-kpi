@@ -2,6 +2,8 @@
 
 SQL analysis of two years of transactions from a UK-based online gift retailer. The raw data is loaded into PostgreSQL, cleaned with explicit rules, and summarised with SQL queries. The results are charted and written up with three recommendations.
 
+**Live dashboard:** https://retail-ops-kpi.vercel.app
+
 ## Findings
 
 Covering 1 December 2009 to 9 December 2011, after cleaning:
@@ -63,7 +65,7 @@ Charts: `results/monthly_revenue.png` and `results/revenue_by_country.png`.
 
 ## Dashboard
 
-[`web/`](web/) is a static one-page dashboard of the results:
+[`web/`](web/) is a static one-page dashboard of the results, live at https://retail-ops-kpi.vercel.app:
 - Revenue per month, with the incomplete last month drawn hollow and dashed.
 - Orders, units and average order value per month.
 - Revenue by country, with a switch to leave out the United Kingdom.
