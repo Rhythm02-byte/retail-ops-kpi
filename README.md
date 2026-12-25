@@ -132,3 +132,7 @@ tests/test_clean.py   tests for the cleaning rules
 results/              KPI CSVs and charts
 web/                  static dashboard (Vite + Observable Plot), reads results/*.csv
 ```
+
+## How this was built
+
+Solo project, built with Claude Code. I chose the design, reviewed the code and ran the tests.
