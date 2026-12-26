@@ -119,6 +119,15 @@ PYTHONPATH=src python -m retail_kpi.plots    # draws the two charts
 pytest
 ```
 
+The SQL tests are skipped unless `TEST_DATABASE_URL` points to a throwaway database, because loading empties the tables:
+
+```bash
+createdb retail_test
+TEST_DATABASE_URL=postgresql://localhost/retail_test pytest
+```
+
+GitHub Actions runs all tests against PostgreSQL and builds the dashboard on every push.
+
 ## Project structure
 
 ```
@@ -129,6 +138,7 @@ src/retail_kpi/
   kpis.py             runs the queries and saves the results
   plots.py            draws the charts
 tests/test_clean.py   tests for the cleaning rules
+tests/test_sql.py     tests for the load and the KPI queries (need PostgreSQL)
 results/              KPI CSVs and charts
 web/                  static dashboard (Vite + Observable Plot), reads results/*.csv
 ```
